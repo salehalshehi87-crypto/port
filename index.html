@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة أصول الموانئ - وزارة الزراعة والثروة السمكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--dp:#010e1c;--dk:#051929;--md:#0a3356;--bl:#0e4d82;--tl:#0b7fa8;--lt:#1ab0d6;--fm:#7ee8ff;
+--gd:#e8c547;--gl:#f5d76e;--cr:#ff6b6b;--ok:#00d4a7;--wn:#ff9f1c;--dg:#ff4d6d;--pr:#a78bfa;
+--t1:#e8f4fc;--t2:#7fb3cc;--t3:#4a7a96;--bd:rgba(14,77,130,.5);
+--cb:rgba(5,25,41,.9);--cbr:rgba(26,176,214,.2);--sw:265px;
+--fa:'Tajawal',sans-serif;--fe:'Orbitron',sans-serif;--r:14px;--rs:10px;
+}
+html,body{height:100%;font-family:var(--fa);background:var(--dp);color:var(--t1);overflow-x:hidden}
+body{background:radial-gradient(ellipse at 15% 0%,rgba(14,77,130,.35) 0%,transparent 55%),
+     radial-gradient(ellipse at 85% 100%,rgba(11,127,168,.25) 0%,transparent 55%),#010e1c}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:rgba(14,77,130,.1)}
+::-webkit-scrollbar-thumb{background:rgba(26,176,214,.3);border-radius:3px}
+
+/* ── LOGIN ── */
+#loginPage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 30% 25%,rgba(14,77,130,.5),transparent 65%),
+  radial-gradient(ellipse at 70% 75%,rgba(26,176,214,.15),transparent 55%),#010e1c;z-index:9999}
+.login-card{background:rgba(5,25,41,.95);backdrop-filter:blur(24px);border:1px solid rgba(26,176,214,.25);
+  border-radius:22px;padding:44px 40px;width:430px;box-shadow:0 24px 80px rgba(0,0,0,.6),0 0 60px rgba(26,176,214,.06)}
+.login-logo{text-align:center;margin-bottom:30px}
+.logo-icon{width:72px;height:72px;margin:0 auto 14px;background:linear-gradient(135deg,var(--bl),var(--tl));
+  border-radius:20px;display:flex;align-items:center;justify-content:center;color:var(--gd);
+  box-shadow:0 8px 32px rgba(26,176,214,.3);font-size:30px}
+.login-logo h1{font-size:17px;font-weight:800;line-height:1.4;color:var(--t1)}
+.login-logo p{font-size:12px;color:var(--t2);margin-top:5px}
+.f-group{margin-bottom:18px}
+.f-label{display:block;font-size:12px;color:var(--t2);margin-bottom:6px;font-weight:600;letter-spacing:.02em}
+.f-input{width:100%;padding:12px 15px;background:rgba(10,51,86,.5);border:1px solid var(--bd);
+  border-radius:var(--rs);color:var(--t1);font-family:var(--fa);font-size:14px;outline:none;transition:all .2s}
+.f-input:focus{border-color:var(--lt);box-shadow:0 0 0 3px rgba(26,176,214,.12)}
+.f-input::placeholder{color:var(--t3)}
+.f-input option{background:#051929}
+.f-select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237fb3cc' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 12px center}
+.btn-login{width:100%;padding:13px;background:linear-gradient(135deg,var(--bl),var(--tl));border:none;
+  border-radius:var(--rs);color:#fff;font-family:var(--fa);font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .2s;box-shadow:0 8px 24px rgba(14,77,130,.4);letter-spacing:.03em}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(14,77,130,.5)}
+.login-hint{text-align:center;margin-top:14px;font-size:12px;color:var(--t3)}
+.err-msg{color:var(--dg);font-size:13px;text-align:center;margin-bottom:14px;
+  background:rgba(255,77,109,.1);padding:8px;border-radius:8px;border:1px solid rgba(255,77,109,.2)}
+
+/* ── LAYOUT ── */
+#appLayout{display:flex;min-height:100vh;display:none}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sw);background:rgba(2,12,26,.97);backdrop-filter:blur(20px);
+  border-left:1px solid var(--cbr);display:flex;flex-direction:column;position:fixed;
+  top:0;right:0;bottom:0;z-index:100;box-shadow:-4px 0 40px rgba(0,0,0,.5)}
+.sb-logo{padding:20px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--cbr);
+  background:linear-gradient(180deg,rgba(14,77,130,.15),transparent)}
+.sb-logo-ic{width:42px;height:42px;background:linear-gradient(135deg,var(--bl),var(--tl));border-radius:12px;
+  display:flex;align-items:center;justify-content:center;color:var(--gd);flex-shrink:0;font-size:20px}
+.sb-logo-tx h2{font-size:13px;font-weight:800;line-height:1.3;color:var(--t1)}
+.sb-logo-tx p{font-size:10px;color:var(--t3);margin-top:2px}
+.sb-nav{flex:1;padding:14px 10px;overflow-y:auto}
+.nav-sec{font-size:10px;color:var(--t3);font-weight:700;letter-spacing:.12em;
+  padding:10px 10px 5px;text-transform:uppercase;margin-top:6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;
+  cursor:pointer;transition:all .2s;margin-bottom:2px;color:var(--t2);font-size:13.5px;
+  font-weight:500;position:relative;border:1px solid transparent;user-select:none}
+.nav-item:hover{background:rgba(14,77,130,.3);color:var(--t1)}
+.nav-item.active{background:linear-gradient(135deg,rgba(14,77,130,.65),rgba(11,127,168,.4));
+  color:var(--fm);border-color:rgba(26,176,214,.2);font-weight:700}
+.nav-item.active::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:3px;height:55%;background:var(--lt);border-radius:2px}
+.nav-badge{margin-right:auto;background:var(--dg);color:#fff;font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:10px;min-width:20px;text-align:center}
+.sb-footer{padding:14px 10px;border-top:1px solid var(--cbr)}
+.user-row{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:6px;
+  background:rgba(14,77,130,.15);border-radius:11px}
+.user-av{width:36px;height:36px;background:linear-gradient(135deg,var(--md),var(--tl));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;
+  font-weight:800;color:var(--gd);flex-shrink:0}
+.user-nm{font-size:13px;font-weight:700}
+.user-rl{font-size:10px;color:var(--t3)}
+
+/* ── MAIN CONTENT ── */
+.main-content{margin-right:var(--sw);flex:1;padding:26px;overflow-y:auto;min-height:100vh}
+.page{display:none}
+.page.active{display:block;animation:pgIn .25s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── PAGE HEADER ── */
+.ph{margin-bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.ph-left h2{font-size:22px;font-weight:800;color:var(--t1)}
+.ph-left p{font-size:12px;color:var(--t3);margin-top:3px}
+.ph-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* ── CARD ── */
+.card{background:var(--cb);backdrop-filter:blur(16px);border:1px solid var(--cbr);border-radius:var(--r);
+  padding:22px;position:relative;overflow:hidden;margin-bottom:20px}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(26,176,214,.35),transparent)}
+.card-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px}
+.card-title svg{color:var(--lt)}
+
+/* ── STATS GRID ── */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:22px}
+.stat-c{background:var(--cb);border:1px solid var(--cbr);border-radius:var(--r);padding:20px;
+  position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;cursor:default}
+.stat-c:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.stat-ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;margin-bottom:12px;font-size:20px}
+.stat-val{font-size:28px;font-weight:900;line-height:1;margin-bottom:5px;font-family:var(--fe)}
+.stat-lbl{font-size:12px;color:var(--t2);font-weight:500}
+.stat-sub{font-size:11px;color:var(--t3);margin-top:6px}
+.stat-glow{position:absolute;top:-20px;left:-20px;width:90px;height:90px;border-radius:50%;
+  opacity:.12;filter:blur(28px)}
+
+/* ── 2-COL GRID ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+
+/* ── BAR CHART ── */
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-size:12px;color:var(--t2);width:80px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:26px;background:rgba(14,77,130,.2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;
+  padding-right:8px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.bar-fill span{font-size:12px;font-weight:700;color:#fff}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead tr{border-bottom:1px solid var(--bd)}
+th{padding:10px 14px;text-align:right;color:var(--t3);font-size:11.5px;font-weight:700;
+  white-space:nowrap;letter-spacing:.03em}
+td{padding:12px 14px;border-bottom:1px solid rgba(14,77,130,.15);color:var(--t1);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s;cursor:default}
+tbody tr:hover{background:rgba(14,77,130,.18)}
+tbody tr.clickable{cursor:pointer}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;
+  font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:rgba(0,212,167,.12);color:var(--ok);border:1px solid rgba(0,212,167,.25)}
+.b-wn{background:rgba(255,159,28,.12);color:var(--wn);border:1px solid rgba(255,159,28,.25)}
+.b-dg{background:rgba(255,77,109,.12);color:var(--dg);border:1px solid rgba(255,77,109,.25)}
+.b-bl{background:rgba(26,176,214,.12);color:var(--lt);border:1px solid rgba(26,176,214,.25)}
+.b-pr{background:rgba(167,139,250,.12);color:var(--pr);border:1px solid rgba(167,139,250,.25)}
+.b-gd{background:rgba(232,197,71,.12);color:var(--gd);border:1px solid rgba(232,197,71,.25)}
+.b-gr{background:rgba(100,116,139,.12);color:#94a3b8;border:1px solid rgba(100,116,139,.25)}
+
+/* ── DAYS BAR ── */
+.days-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:5px}
+.days-fill{height:100%;border-radius:3px;transition:width .5s}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;
+  border:none;cursor:pointer;font-family:var(--fa);font-size:13.5px;font-weight:600;
+  transition:all .2s;white-space:nowrap}
+.btn-ocean{background:linear-gradient(135deg,var(--bl),var(--tl));color:#fff}
+.btn-ocean:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(14,77,130,.4)}
+.btn-ghost{background:rgba(14,77,130,.2);color:var(--t2);border:1px solid var(--bd)}
+.btn-ghost:hover{background:rgba(14,77,130,.4);color:var(--t1)}
+.btn-gold{background:linear-gradient(135deg,#b8870a,var(--gd));color:#010e1c;font-weight:800}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,197,71,.3)}
+.btn-danger{background:rgba(255,77,109,.12);color:var(--dg);border:1px solid rgba(255,77,109,.25)}
+.btn-danger:hover{background:rgba(255,77,109,.25)}
+.btn-warn{background:rgba(255,159,28,.12);color:var(--wn);border:1px solid rgba(255,159,28,.25)}
+.btn-warn:hover{background:rgba(255,159,28,.25)}
+.btn-ok{background:rgba(0,212,167,.12);color:var(--ok);border:1px solid rgba(0,212,167,.25)}
+.btn-ok:hover{background:rgba(0,212,167,.25)}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:8px}
+.btn-xs{padding:3px 8px;font-size:11px;border-radius:6px}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.tb-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.search-box{display:flex;align-items:center;gap:9px;padding:9px 13px;
+  background:rgba(10,51,86,.4);border:1px solid var(--bd);border-radius:11px;
+  color:var(--t2);width:240px}
+.search-box input{background:none;border:none;outline:none;color:var(--t1);
+  font-family:var(--fa);font-size:13px;flex:1}
+.search-box input::placeholder{color:var(--t3)}
+.f-sel{padding:9px 12px;background:rgba(10,51,86,.4);border:1px solid var(--bd);
+  border-radius:10px;color:var(--t1);font-family:var(--fa);font-size:13px;outline:none;
+  cursor:pointer;min-width:130px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%237fb3cc' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 10px center;padding-left:28px}
+.f-sel option{background:#051929}
+
+/* ── MODAL ── */
+.modal-ov{position:fixed;inset:0;background:rgba(1,14,28,.85);backdrop-filter:blur(10px);
+  z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
+  animation:fadeIn .2s}
+.modal{background:#051929;border:1px solid var(--cbr);border-radius:20px;
+  width:100%;max-width:720px;max-height:92vh;overflow-y:auto;
+  animation:slideUp .3s cubic-bezier(.4,0,.2,1);box-shadow:0 32px 80px rgba(0,0,0,.7)}
+.modal.modal-sm{max-width:440px}
+.modal.modal-lg{max-width:900px}
+.modal-hdr{padding:20px 26px;border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(14,77,130,.12),transparent)}
+.modal-title{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px}
+.modal-body{padding:26px}
+.modal-footer{padding:16px 26px;border-top:1px solid var(--bd);display:flex;gap:10px;flex-wrap:wrap}
+.close-btn{background:rgba(255,255,255,.05);border:none;border-radius:8px;
+  width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--t2);transition:all .2s;font-size:16px}
+.close-btn:hover{background:rgba(255,77,109,.2);color:var(--dg)}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:12px;color:var(--t2);font-weight:600;letter-spacing:.02em}
+.form-group label .req{color:var(--dg);margin-right:2px}
+.form-group input,.form-group select,.form-group textarea{
+  padding:10px 13px;background:rgba(10,51,86,.4);border:1px solid var(--bd);
+  border-radius:var(--rs);color:var(--t1);font-family:var(--fa);font-size:13.5px;outline:none;transition:all .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--lt);box-shadow:0 0 0 3px rgba(26,176,214,.1)}
+.form-group select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%237fb3cc' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 12px center;padding-left:30px}
+.form-group select option{background:#051929}
+.form-group textarea{resize:vertical;min-height:70px}
+
+/* ── MAP PREVIEW ── */
+.map-prev{width:100%;height:220px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--bd);position:relative;background:rgba(10,51,86,.25);
+  display:flex;align-items:center;justify-content:center}
+.map-prev iframe{width:100%;height:100%;border:none}
+.map-ph{text-align:center;color:var(--t3);padding:20px}
+.map-ph svg{opacity:.35;display:block;margin:0 auto 10px}
+
+/* ── CONTRACT DETAIL ── */
+.contract-detail-header{
+  background:linear-gradient(135deg,rgba(14,77,130,.4),rgba(11,127,168,.2));
+  border:1px solid rgba(26,176,214,.25);border-radius:16px;padding:24px;margin-bottom:20px}
+.contract-actions-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.action-card{padding:20px 16px;border-radius:14px;border:1px solid;cursor:pointer;
+  transition:all .25s;text-align:center;position:relative;overflow:hidden}
+.action-card:hover{transform:translateY(-3px)}
+.action-card .ac-icon{font-size:28px;margin-bottom:10px}
+.action-card .ac-title{font-size:14px;font-weight:800;margin-bottom:4px}
+.action-card .ac-desc{font-size:11px;opacity:.7}
+.ac-renew{background:rgba(0,212,167,.08);border-color:rgba(0,212,167,.3);color:var(--ok)}
+.ac-renew:hover{background:rgba(0,212,167,.15);box-shadow:0 10px 30px rgba(0,212,167,.15)}
+.ac-extend{background:rgba(26,176,214,.08);border-color:rgba(26,176,214,.3);color:var(--lt)}
+.ac-extend:hover{background:rgba(26,176,214,.15);box-shadow:0 10px 30px rgba(26,176,214,.15)}
+.ac-cancel{background:rgba(232,197,71,.08);border-color:rgba(232,197,71,.3);color:var(--gd)}
+.ac-cancel:hover{background:rgba(232,197,71,.15);box-shadow:0 10px 30px rgba(232,197,71,.15)}
+.ac-terminate{background:rgba(255,77,109,.08);border-color:rgba(255,77,109,.3);color:var(--dg)}
+.ac-terminate:hover{background:rgba(255,77,109,.15);box-shadow:0 10px 30px rgba(255,77,109,.15)}
+.action-card.disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+
+/* ── CONTRACT HISTORY ── */
+.history-line{display:flex;gap:14px;margin-bottom:16px;position:relative}
+.history-line::before{content:'';position:absolute;right:15px;top:30px;bottom:-16px;width:1px;
+  background:rgba(26,176,214,.15)}
+.history-line:last-child::before{display:none}
+.hist-dot{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;font-size:13px;border:2px solid}
+.hist-body{flex:1;background:rgba(14,77,130,.15);border-radius:11px;padding:12px 15px}
+.hist-type{font-size:12px;font-weight:700;margin-bottom:4px}
+.hist-date{font-size:11px;color:var(--t3)}
+.hist-note{font-size:12px;color:var(--t2);margin-top:5px}
+
+/* ── INFO GRID ── */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info-cell{background:rgba(14,77,130,.15);border-radius:11px;padding:13px}
+.info-cell .ic-label{font-size:11px;color:var(--t3);margin-bottom:4px}
+.info-cell .ic-value{font-size:13.5px;font-weight:600;color:var(--t1)}
+.info-cell.highlight{background:rgba(26,176,214,.1);border:1px solid rgba(26,176,214,.2)}
+
+/* ── GOV TREE ── */
+.gov-tree-item{margin-bottom:12px}
+.gov-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;
+  background:rgba(14,77,130,.2);border-radius:12px;border:1px solid rgba(14,77,130,.4);
+  cursor:pointer;transition:background .15s}
+.gov-hdr:hover{background:rgba(14,77,130,.35)}
+.gov-body{padding:6px 0 0 20px}
+.wil-row{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;
+  border-radius:8px;color:var(--t2);font-size:13px;transition:background .15s}
+.wil-row:hover{background:rgba(14,77,130,.2)}
+
+/* ── REPORT KPI ── */
+.rpt-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.rpt-k{padding:16px;background:rgba(14,77,130,.15);border-radius:12px;
+  border:1px solid rgba(14,77,130,.3);text-align:center}
+.rpt-k .rv{font-size:24px;font-weight:900;font-family:var(--fe)}
+.rpt-k .rl{font-size:12px;color:var(--t3);margin-top:4px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  background:rgba(5,25,41,.98);color:var(--t1);padding:12px 24px;
+  border-radius:13px;border:1px solid var(--cbr);font-size:13.5px;
+  z-index:9999;box-shadow:0 8px 32px rgba(0,0,0,.5);animation:slideUp .3s;
+  font-weight:600;max-width:90%;text-align:center;display:none}
+
+/* ── EMPTY STATE ── */
+.empty-st{text-align:center;padding:50px 20px;color:var(--t3)}
+.empty-st svg{opacity:.25;display:block;margin:0 auto 14px}
+
+/* ── INVESTOR CARD ── */
+.inv-card{background:rgba(14,77,130,.12);border:1px solid rgba(14,77,130,.3);
+  border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:12px}
+.inv-card:hover{background:rgba(14,77,130,.25);border-color:rgba(26,176,214,.3)}
+.inv-card.selected{background:rgba(26,176,214,.12);border-color:var(--lt)}
+.inv-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--md),var(--tl));
+  display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;
+  color:var(--gd);flex-shrink:0}
+.inv-info .in{font-size:14px;font-weight:700}
+.inv-info .is{font-size:11px;color:var(--t3);margin-top:2px}
+
+/* ── ASSET CARD ── */
+.asset-card{background:rgba(14,77,130,.12);border:1px solid rgba(14,77,130,.3);
+  border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s}
+.asset-card:hover{background:rgba(14,77,130,.25);border-color:rgba(26,176,214,.3)}
+.asset-card.selected{background:rgba(26,176,214,.12);border-color:var(--lt)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;background:rgba(14,77,130,.2);border-radius:11px;padding:4px;margin-bottom:20px}
+.tab{flex:1;padding:9px 16px;border-radius:8px;cursor:pointer;transition:all .2s;
+  font-size:13px;font-weight:600;color:var(--t2);text-align:center;border:none;background:none;font-family:var(--fa)}
+.tab.active{background:linear-gradient(135deg,var(--bl),var(--tl));color:#fff;
+  box-shadow:0 4px 14px rgba(14,77,130,.4)}
+.tab:hover:not(.active){background:rgba(14,77,130,.3);color:var(--t1)}
+
+/* ── SECTION DIVIDER ── */
+.sec-div{border:none;border-top:1px solid rgba(14,77,130,.3);margin:20px 0}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px){.stats-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .sidebar{transform:translateX(100%);transition:transform .3s}
+  .main-content{margin-right:0}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .contract-actions-grid{grid-template-columns:repeat(2,1fr)}
+  .info-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════ LOGIN ══════════════════════════════════════ -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">⚓</div>
+      <h1>وزارة الزراعة والثروة السمكية<br>وموارد المياه</h1>
+      <p>نظام إدارة الأصول والعقود في الموانئ</p>
+    </div>
+    <div class="f-group">
+      <label class="f-label">اسم المستخدم</label>
+      <input class="f-input" id="loginUser" placeholder="أدخل اسم المستخدم" autocomplete="username">
+    </div>
+    <div class="f-group">
+      <label class="f-label">كلمة المرور</label>
+      <input class="f-input" id="loginPass" type="password" placeholder="••••••" autocomplete="current-password">
+    </div>
+    <div id="loginErr" class="err-msg" style="display:none"></div>
+    <button class="btn-login" onclick="doLogin()">تسجيل الدخول</button>
+    <p class="login-hint">admin / 1234 للتجربة</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ APP LAYOUT ══════════════════════════════════════ -->
+<div id="appLayout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-ic">🐟</div>
+      <div class="sb-logo-tx">
+        <h2>إدارة أصول الموانئ</h2>
+        <p>الثروة السمكية وموارد المياه</p>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-sec">الرئيسية</div>
+      <div class="nav-item active" onclick="navigate('dashboard')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        لوحة المعلومات
+      </div>
+      <div class="nav-sec">إدارة البيانات</div>
+      <div class="nav-item" onclick="navigate('contracts')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        إدارة العقود
+        <span class="nav-badge" id="expBadge" style="display:none">0</span>
+      </div>
+      <div class="nav-item" onclick="navigate('assetIndex')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>
+        فهرس الأصول
+      </div>
+      <div class="nav-item" onclick="navigate('investors')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        سجل المستثمرين
+      </div>
+      <div class="nav-item" onclick="navigate('govs')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        المحافظات والولايات
+      </div>
+      <div class="nav-sec">التحليلات</div>
+      <div class="nav-item" onclick="navigate('reports')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+        التقارير
+      </div>
+    </nav>
+    <div class="sb-footer">
+      <div class="user-row">
+        <div class="user-av">م</div>
+        <div><div class="user-nm">مدير النظام</div><div class="user-rl">صلاحية كاملة</div></div>
+      </div>
+      <div class="nav-item" style="color:var(--dg)" onclick="doLogout()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        تسجيل الخروج
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="ph">
+        <div class="ph-left"><h2>لوحة المعلومات</h2><p id="dashDate"></p></div>
+      </div>
+      <div class="stats-grid" id="dashStats"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+            عدد العقود حسب المحافظة
+          </div>
+          <div id="govBars"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            توزيع حالات العقود
+          </div>
+          <div id="statusChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          العقود الأقرب انتهاءً — خلال 90 يوماً
+          <span class="badge b-wn" id="upcomingCount">0</span>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>الأصل</th><th>المستثمر</th><th>المحافظة/الولاية</th><th>القيمة</th><th>الانتهاء</th><th>المتبقي</th><th></th></tr></thead>
+          <tbody id="upcomingTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ CONTRACTS ══ -->
+    <div class="page" id="page-contracts">
+      <div class="ph">
+        <div class="ph-left"><h2>إدارة العقود</h2><p>جميع عقود تأجير الأصول داخل الموانئ</p></div>
+        <div class="ph-right">
+          <button class="btn btn-ocean" onclick="openContractModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            عقد جديد
+          </button>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 20px">
+        <div class="toolbar" style="margin-bottom:0">
+          <div class="tb-right">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input placeholder="بحث بالأصل أو المستثمر..." oninput="renderContracts()" id="contractSearch">
+            </div>
+            <select class="f-sel" id="cFilterGov" onchange="renderContracts()"><option value="">كل المحافظات</option></select>
+            <select class="f-sel" id="cFilterStatus" onchange="renderContracts()">
+              <option value="">كل الحالات</option>
+              <option value="active">نشط</option>
+              <option value="renewed">مجدد</option>
+              <option value="extended">ممتد</option>
+              <option value="cancelled">ملغي</option>
+              <option value="terminated">منتهي مبكراً</option>
+              <option value="expired">منتهي</option>
+            </select>
+          </div>
+          <span id="contractCount" style="font-size:12px;color:var(--t3)"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>رقم العقد</th><th>الأصل</th><th>المستثمر</th><th>المحافظة</th><th>القيمة/سنة</th><th>البداية</th><th>الانتهاء</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="contractsTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ ASSET INDEX ══ -->
+    <div class="page" id="page-assetIndex">
+      <div class="ph">
+        <div class="ph-left"><h2>فهرس الأصول</h2><p>سجل دائم للأراضي والمباني داخل الموانئ</p></div>
+        <div class="ph-right">
+          <button class="btn btn-ocean" onclick="openAssetModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            إضافة أصل
+          </button>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 20px">
+        <div class="toolbar" style="margin-bottom:0">
+          <div class="tb-right">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input placeholder="بحث بالاسم أو الوصف..." oninput="renderAssets()" id="assetSearch">
+            </div>
+            <select class="f-sel" id="aFilterGov" onchange="renderAssets()"><option value="">كل المحافظات</option></select>
+            <select class="f-sel" id="aFilterType" onchange="renderAssets()">
+              <option value="">كل الأنواع</option>
+              <option>مبنى</option><option>أرض</option><option>مستودع</option>
+              <option>رصيف</option><option>ساحة</option><option>مكتب</option><option>أخرى</option>
+            </select>
+          </div>
+          <span id="assetCount" style="font-size:12px;color:var(--t3)"></span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>رمز الأصل</th><th>الاسم</th><th>النوع</th><th>المحافظة</th><th>الولاية</th><th>عقود مرتبطة</th><th>إجراءات</th></tr></thead>
+          <tbody id="assetsTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ INVESTORS ══ -->
+    <div class="page" id="page-investors">
+      <div class="ph">
+        <div class="ph-left"><h2>سجل المستثمرين</h2><p>قاعدة بيانات المستثمرين للاختيار عند إنشاء العقود</p></div>
+        <div class="ph-right">
+          <button class="btn btn-ocean" onclick="openInvestorModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            إضافة مستثمر
+          </button>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 20px">
+        <div class="search-box" style="width:100%">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input placeholder="بحث بالاسم أو رقم الهوية أو المنشأة..." oninput="renderInvestors()" id="invSearch">
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>رمز المستثمر</th><th>الاسم</th><th>رقم الهوية/السجل</th><th>المنشأة/الشركة</th><th>الهاتف</th><th>البريد</th><th>عقود مرتبطة</th><th>إجراءات</th></tr></thead>
+          <tbody id="invTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ══ GOVS ══ -->
+    <div class="page" id="page-govs">
+      <div class="ph">
+        <div class="ph-left"><h2>المحافظات والولايات</h2><p>إدارة التقسيم الإداري</p></div>
+        <div class="ph-right">
+          <button class="btn btn-ocean" onclick="openAddGovModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            إضافة محافظة
+          </button>
+        </div>
+      </div>
+      <div class="card">
+        <div id="govTree"></div>
+      </div>
+    </div>
+
+    <!-- ══ REPORTS ══ -->
+    <div class="page" id="page-reports">
+      <div class="ph">
+        <div class="ph-left"><h2>التقارير والإحصائيات</h2><p>تقارير شاملة مع فلاتر ذكية متعددة</p></div>
+      </div>
+      <div class="rpt-kpi" id="rptKpi"></div>
+      <div class="card" style="padding:16px 20px;margin-bottom:16px">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="search-box" style="flex:1;min-width:180px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input placeholder="بحث نصي..." oninput="renderReport()" id="rptSearch">
+          </div>
+          <select class="f-sel" id="rptGov" onchange="renderReport()"><option value="">كل المحافظات</option></select>
+          <select class="f-sel" id="rptType" onchange="renderReport()">
+            <option value="">كل الأنواع</option>
+            <option>مبنى</option><option>أرض</option><option>مستودع</option>
+            <option>رصيف</option><option>ساحة</option><option>مكتب</option>
+          </select>
+          <select class="f-sel" id="rptStatus" onchange="renderReport()">
+            <option value="">كل الحالات</option>
+            <option value="active">نشط</option><option value="renewed">مجدد</option>
+            <option value="extended">ممتد</option><option value="cancelled">ملغي</option>
+            <option value="terminated">منتهي مبكراً</option><option value="expired">منتهي</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="clearRptFilters()">مسح الفلاتر</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>رقم العقد</th><th>الأصل</th><th>النوع</th><th>المستثمر</th><th>المحافظة</th><th>القيمة</th><th>البداية</th><th>الانتهاء</th><th>المتبقي</th><th>الحالة</th></tr></thead>
+          <tbody id="rptTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════ MODALS ══════════════════════════════════════ -->
+
+<!-- CONTRACT MODAL -->
+<div class="modal-ov" id="contractModal" style="display:none">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">📄 <span id="contractModalTitle">عقد جديد</span></div>
+      <button class="close-btn" onclick="closeModal('contractModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('tab-asset',this)">① اختيار الأصل</button>
+        <button class="tab" onclick="switchTab('tab-investor',this)">② اختيار المستثمر</button>
+        <button class="tab" onclick="switchTab('tab-details',this)">③ تفاصيل العقد</button>
+      </div>
+
+      <!-- TAB: ASSET -->
+      <div id="tab-asset">
+        <div style="margin-bottom:14px">
+          <div class="search-box" style="width:100%;margin-bottom:12px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input placeholder="بحث في فهرس الأصول..." oninput="filterAssetPicker()" id="assetPickSearch">
+          </div>
+          <div id="assetPickList" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:300px;overflow-y:auto;padding:2px"></div>
+        </div>
+        <div id="assetPickSelected" style="display:none;background:rgba(26,176,214,.08);border:1px solid rgba(26,176,214,.25);border-radius:12px;padding:14px;margin-top:12px">
+          <div style="font-size:12px;color:var(--lt);font-weight:700;margin-bottom:6px">✓ الأصل المختار</div>
+          <div id="assetPickInfo" style="font-size:14px;font-weight:600"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="openAssetModal(true)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          إضافة أصل جديد للفهرس
+        </button>
+      </div>
+
+      <!-- TAB: INVESTOR -->
+      <div id="tab-investor" style="display:none">
+        <div class="search-box" style="width:100%;margin-bottom:12px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input placeholder="بحث في سجل المستثمرين..." oninput="filterInvPicker()" id="invPickSearch">
+        </div>
+        <div id="invPickList" style="display:flex;flex-direction:column;gap:9px;max-height:300px;overflow-y:auto;padding:2px"></div>
+        <div id="invPickSelected" style="display:none;background:rgba(26,176,214,.08);border:1px solid rgba(26,176,214,.25);border-radius:12px;padding:14px;margin-top:12px">
+          <div style="font-size:12px;color:var(--lt);font-weight:700;margin-bottom:6px">✓ المستثمر المختار</div>
+          <div id="invPickInfo" style="font-size:14px;font-weight:600"></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="openInvestorModal(true)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          إضافة مستثمر جديد للسجل
+        </button>
+      </div>
+
+      <!-- TAB: DETAILS -->
+      <div id="tab-details" style="display:none">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>تاريخ بداية العقد <span class="req">*</span></label>
+            <input type="date" id="cStart">
+          </div>
+          <div class="form-group">
+            <label>تاريخ انتهاء العقد <span class="req">*</span></label>
+            <input type="date" id="cEnd">
+          </div>
+          <div class="form-group">
+            <label>قيمة العقد السنوية (ر.ع) <span class="req">*</span></label>
+            <input type="number" id="cValue" placeholder="0.000" step="0.001">
+          </div>
+          <div class="form-group">
+            <label>نوع العقد</label>
+            <select id="cType">
+              <option>تأجير سنوي</option>
+              <option>تأجير متعدد السنوات</option>
+              <option>استثمار</option>
+              <option>استغلال تجاري</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>ملاحظات العقد</label>
+            <textarea id="cNotes" placeholder="أي ملاحظات خاصة بهذا العقد..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ocean" onclick="saveContract()">💾 حفظ العقد</button>
+      <button class="btn btn-ghost" onclick="closeModal('contractModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRACT DETAIL MODAL -->
+<div class="modal-ov" id="contractDetailModal" style="display:none">
+  <div class="modal modal-lg">
+    <div class="modal-hdr">
+      <div class="modal-title">📋 تفاصيل العقد — <span id="cdContractNo" style="color:var(--lt);font-family:var(--fe);font-size:13px"></span></div>
+      <button class="close-btn" onclick="closeModal('contractDetailModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- STATUS BANNER -->
+      <div id="cdStatusBanner" style="padding:10px 16px;border-radius:10px;margin-bottom:18px;font-size:13px;font-weight:600;text-align:center"></div>
+
+      <!-- INFO -->
+      <div class="info-grid" id="cdInfoGrid" style="margin-bottom:20px"></div>
+
+      <!-- ACTIONS -->
+      <div style="margin-bottom:6px;font-size:12px;color:var(--t3);font-weight:700;letter-spacing:.05em">الإجراءات المتاحة</div>
+      <div class="contract-actions-grid" id="cdActions"></div>
+
+      <!-- HISTORY -->
+      <div class="card-title" style="margin-bottom:14px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        سجل الأحداث والإجراءات
+      </div>
+      <div id="cdHistory"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTION MODAL (renew/extend/cancel/terminate) -->
+<div class="modal-ov" id="actionModal" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-hdr">
+      <div class="modal-title" id="actionModalTitle">إجراء</div>
+      <button class="close-btn" onclick="closeModal('actionModal')">✕</button>
+    </div>
+    <div class="modal-body" id="actionModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn" id="actionModalBtn" onclick="executeAction()">تأكيد</button>
+      <button class="btn btn-ghost" onclick="closeModal('actionModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASSET MODAL -->
+<div class="modal-ov" id="assetModal" style="display:none">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">🏗 <span id="assetModalTitle">إضافة أصل جديد</span></div>
+      <button class="close-btn" onclick="closeModal('assetModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>اسم الأصل <span class="req">*</span></label>
+          <input type="text" id="aName" placeholder="مثال: مستودع ميناء مسقط A">
+        </div>
+        <div class="form-group">
+          <label>نوع الأصل <span class="req">*</span></label>
+          <select id="aType">
+            <option>مبنى</option><option>أرض</option><option>مستودع</option>
+            <option>رصيف</option><option>ساحة</option><option>مكتب</option><option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>المحافظة <span class="req">*</span></label>
+          <select id="aGov" onchange="updateWilSelect('aGov','aWil')">
+            <option value="">اختر المحافظة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الولاية <span class="req">*</span></label>
+          <select id="aWil"><option value="">اختر الولاية</option></select>
+        </div>
+        <div class="form-group">
+          <label>خط العرض (Latitude)</label>
+          <input type="number" step="any" id="aLat" placeholder="23.6198">
+        </div>
+        <div class="form-group">
+          <label>خط الطول (Longitude)</label>
+          <input type="number" step="any" id="aLng" placeholder="58.5922">
+        </div>
+        <div class="form-group full">
+          <label>وصف الأصل</label>
+          <textarea id="aDesc" placeholder="وصف الموقع والمميزات..."></textarea>
+        </div>
+        <div class="form-group full" id="mapPreviewWrap">
+          <label>الموقع على الخريطة</label>
+          <div class="map-prev" id="mapPrevDiv">
+            <div class="map-ph">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              أدخل الإحداثيات لعرض الموقع
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="previewMap()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            معاينة الموقع
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ocean" onclick="saveAsset()">💾 حفظ الأصل</button>
+      <button class="btn btn-ghost" onclick="closeModal('assetModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTOR MODAL -->
+<div class="modal-ov" id="investorModal" style="display:none">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">👤 <span id="invModalTitle">إضافة مستثمر جديد</span></div>
+      <button class="close-btn" onclick="closeModal('investorModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>الاسم الكامل <span class="req">*</span></label>
+          <input type="text" id="iName" placeholder="الاسم الرباعي">
+        </div>
+        <div class="form-group">
+          <label>رقم الهوية / السجل التجاري <span class="req">*</span></label>
+          <input type="text" id="iIdNum" placeholder="12345678">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" id="iPhone" placeholder="+968 9X XXX XXX">
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="iEmail" placeholder="example@mail.com">
+        </div>
+        <div class="form-group full">
+          <label>اسم الشركة / المنشأة</label>
+          <input type="text" id="iCompany" placeholder="اسم المنشأة أو الشركة (اختياري)">
+        </div>
+        <div class="form-group full">
+          <label>ملاحظات</label>
+          <textarea id="iNotes" placeholder="أي معلومات إضافية..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ocean" onclick="saveInvestor()">💾 حفظ المستثمر</button>
+      <button class="btn btn-ghost" onclick="closeModal('investorModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- GOV MODAL -->
+<div class="modal-ov" id="govModal" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-hdr">
+      <div class="modal-title" id="govModalTitle">إضافة محافظة</div>
+      <button class="close-btn" onclick="closeModal('govModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label id="govModalLabel">اسم المحافظة <span class="req">*</span></label>
+        <input type="text" id="govModalInput" placeholder="أدخل الاسم...">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ocean" id="govModalBtn">إضافة</button>
+      <button class="btn btn-ghost" onclick="closeModal('govModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAP VIEW MODAL -->
+<div class="modal-ov" id="mapModal" style="display:none">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title">📍 موقع الأصل</div>
+      <button class="close-btn" onclick="closeModal('mapModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="mapModalInfo" style="margin-bottom:16px"></div>
+      <div class="map-prev" style="height:320px" id="mapModalPrev"></div>
+      <div id="mapModalLink" style="text-align:center;margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════ JAVASCRIPT ══════════════════════════════════════ -->
+<script>
+// ════════════════ STATE ════════════════
+let DB = {
+  govs: [],
+  assetIndex: [],
+  investors: [],
+  contracts: []
+};
+
+let editingContractId = null;
+let editingAssetId = null;
+let editingInvestorId = null;
+let pickedAssetId = null;
+let pickedInvestorId = null;
+let currentContractId = null;
+let pendingAction = null;
+let assetModalFromContract = false;
+let investorModalFromContract = false;
+
+// ════════════════ SEED DATA ════════════════
+function seedData() {
+  DB.govs = [
+    {id:"g1",name:"مسقط",wilayats:[{id:"w1",name:"مسقط"},{id:"w2",name:"بوشر"},{id:"w3",name:"السيب"},{id:"w4",name:"مطرح"}]},
+    {id:"g2",name:"مسندم",wilayats:[{id:"w5",name:"خصب"},{id:"w6",name:"بخاء"},{id:"w7",name:"دبا"}]},
+    {id:"g3",name:"الوسطى",wilayats:[{id:"w8",name:"هيما"},{id:"w9",name:"محوت"}]},
+    {id:"g4",name:"ظفار",wilayats:[{id:"w10",name:"صلالة"},{id:"w11",name:"طاقة"},{id:"w12",name:"مرباط"}]},
+    {id:"g5",name:"جنوب الباطنة",wilayats:[{id:"w13",name:"الرستاق"},{id:"w14",name:"نخل"}]},
+    {id:"g6",name:"شمال الباطنة",wilayats:[{id:"w15",name:"صحار"},{id:"w16",name:"شناص"}]},
+  ];
+  DB.assetIndex = [
+    {id:"ai1",code:"MSQ-A001",name:"مستودع ميناء مسقط A",type:"مستودع",govId:"g1",wilId:"w1",lat:23.6198,lng:58.5922,desc:"مستودع تبريد للأسماك - الطابق الأرضي"},
+    {id:"ai2",code:"SIB-L001",name:"أرض ميناء السيب - قطعة 3",type:"أرض",govId:"g1",wilId:"w3",lat:23.6835,lng:58.1737,desc:"أرض مخصصة لإنشاء مصنع أسماك"},
+    {id:"ai3",code:"MTR-B001",name:"مكتب إدارة ميناء مطرح",type:"مكتب",govId:"g1",wilId:"w4",lat:23.6267,lng:58.5922,desc:"مكتب إداري - الدور الثاني"},
+    {id:"ai4",code:"KHS-L002",name:"ساحة تخزين خصب",type:"ساحة",govId:"g2",wilId:"w5",lat:26.1797,lng:56.2498,desc:"ساحة مفتوحة لتخزين معدات الصيد"},
+    {id:"ai5",code:"SLL-B001",name:"مبنى معالجة الأسماك صلالة",type:"مبنى",govId:"g4",wilId:"w10",lat:17.0209,lng:54.0924,desc:"مصنع تجهيز وتعبئة الأسماك"},
+    {id:"ai6",code:"SHR-P001",name:"رصيف الميناء صحار",type:"رصيف",govId:"g6",wilId:"w15",lat:24.3417,lng:56.7298,desc:"رصيف للصيد التقليدي والتجاري"},
+    {id:"ai7",name:"مخزن مرفأ هيما",code:"HYM-W001",type:"مستودع",govId:"g3",wilId:"w8",lat:19.9557,lng:56.276,desc:"مخزن تبريد صغير"},
+  ];
+  DB.investors = [
+    {id:"inv1",code:"INV-001",name:"محمد بن سالم العامري",idNum:"12345678",phone:"+968 91234567",email:"m.alamri@email.com",company:"شركة العامري للاستثمار",notes:""},
+    {id:"inv2",code:"INV-002",name:"خالد بن ناصر الحارثي",idNum:"23456789",phone:"+968 92345678",email:"k.alharthy@email.com",company:"",notes:"مستثمر فردي"},
+    {id:"inv3",code:"INV-003",name:"شركة السمك الذهبي المحدودة",idNum:"CR-456789",phone:"+968 24567890",email:"info@goldenfish.om",company:"شركة السمك الذهبي",notes:"شركة متخصصة في تصدير الأسماك"},
+    {id:"inv4",code:"INV-004",name:"فاطمة بنت علي البلوشي",idNum:"34567890",phone:"+968 93456789",email:"f.balushi@email.com",company:"",notes:""},
+  ];
+  const d=new Date(); const ad=(n)=>{const r=new Date(d);r.setDate(r.getDate()+n);return r.toISOString().split("T")[0]};
+  const am=(n)=>{const r=new Date(d);r.setMonth(r.getMonth()+n);return r.toISOString().split("T")[0]};
+  DB.contracts = [
+    {id:"c1",no:"CNT-2024-001",assetId:"ai1",investorId:"inv1",value:45000,type:"تأجير سنوي",start:am(-10),end:ad(40),status:"active",notes:"عقد مجدد تلقائياً",history:[{type:"create",date:am(-10),note:"تم إنشاء العقد"}]},
+    {id:"c2",no:"CNT-2024-002",assetId:"ai2",investorId:"inv3",value:28000,type:"تأجير سنوي",start:am(-8),end:ad(62),status:"extended",notes:"",history:[{type:"create",date:am(-8),note:"تم إنشاء العقد"},{type:"extend",date:am(-2),note:"تمديد لمدة شهرين إضافيين",newEnd:ad(62)}]},
+    {id:"c3",no:"CNT-2024-003",assetId:"ai3",investorId:"inv2",value:32000,type:"استغلال تجاري",start:am(-6),end:ad(85),status:"active",notes:"",history:[{type:"create",date:am(-6),note:"تم إنشاء العقد"}]},
+    {id:"c4",no:"CNT-2024-004",assetId:"ai4",investorId:"inv1",value:18000,type:"تأجير سنوي",start:am(-4),end:ad(200),status:"active",notes:"",history:[{type:"create",date:am(-4),note:"تم إنشاء العقد"}]},
+    {id:"c5",no:"CNT-2023-001",assetId:"ai5",investorId:"inv3",value:52000,type:"استثمار",start:am(-11),end:ad(25),status:"active",notes:"",history:[{type:"create",date:am(-11),note:"تم إنشاء العقد"}]},
+    {id:"c6",no:"CNT-2023-002",assetId:"ai6",investorId:"inv4",value:38000,type:"تأجير سنوي",start:am(-14),end:am(-2),status:"expired",notes:"",history:[{type:"create",date:am(-14),note:"تم إنشاء العقد"},{type:"expire",date:am(-2),note:"انتهى العقد تلقائياً"}]},
+  ];
+}
+
+// ════════════════ STORAGE ════════════════
+function saveDB(){try{localStorage.setItem("portMgmtDB",JSON.stringify(DB));}catch(e){}}
+function loadDB(){
+  try{
+    const s=localStorage.getItem("portMgmtDB");
+    if(s){DB=JSON.parse(s);return true;}
+  }catch(e){}
+  return false;
+}
+
+// ════════════════ HELPERS ════════════════
+const fmtDate=(d)=>d?new Date(d).toLocaleDateString("ar-OM",{year:"numeric",month:"short",day:"numeric"}):"—";
+const fmtCur=(v)=>v!==undefined&&v!==null?Number(v).toLocaleString("ar-OM")+" ر.ع":"—";
+const daysUntil=(d)=>Math.ceil((new Date(d)-new Date())/86400000);
+const uid=()=>"id"+Date.now()+Math.random().toString(36).slice(2,7);
+const COLORS=["#1ab0d6","#0e4d82","#e8c547","#2ec4b6","#ff6b6b","#a78bfa","#00d4a7","#ff9f1c"];
+
+function getDaysBadge(days,status){
+  if(status==="cancelled")return`<span class="badge b-gr">ملغي</span>`;
+  if(status==="terminated")return`<span class="badge b-dg">منتهي مبكراً</span>`;
+  if(status==="expired")return`<span class="badge b-gr">منتهي</span>`;
+  if(days<=0)return`<span class="badge b-gr">منتهي</span>`;
+  if(days<=30)return`<span class="badge b-dg">🔴 ${days} يوم</span>`;
+  if(days<=60)return`<span class="badge b-wn">🟠 ${days} يوم</span>`;
+  if(days<=90)return`<span class="badge b-wn">${days} يوم</span>`;
+  return`<span class="badge b-bl">${days} يوم</span>`;
+}
+
+function getStatusBadge(status){
+  const m={active:'<span class="badge b-ok">● نشط</span>',renewed:'<span class="badge b-bl">↻ مجدد</span>',extended:'<span class="badge b-pr">⤷ ممتد</span>',cancelled:'<span class="badge b-wn">✕ ملغي</span>',terminated:'<span class="badge b-dg">⬛ منتهي مبكراً</span>',expired:'<span class="badge b-gr">◻ منتهي</span>'};
+  return m[status]||`<span class="badge b-gr">${status}</span>`;
+}
+
+function getGov(id){return DB.govs.find(g=>g.id===id)}
+function getWil(govId,wilId){const g=getGov(govId);return g?.wilayats.find(w=>w.id===wilId)}
+function getAsset(id){return DB.assetIndex.find(a=>a.id===id)}
+function getInvestor(id){return DB.investors.find(i=>i.id===id)}
+function getContract(id){return DB.contracts.find(c=>c.id===id)}
+function contractCount(assetId){return DB.contracts.filter(c=>c.assetId===assetId).length}
+function investorContractCount(invId){return DB.contracts.filter(c=>c.investorId===invId).length}
+function genContractNo(){const y=new Date().getFullYear();const n=(DB.contracts.length+1).toString().padStart(3,"0");return`CNT-${y}-${n}`}
+
+function isContractActive(c){return["active","extended","renewed"].includes(c.status)}
+
+// ════════════════ TOAST ════════════════
+function toast(msg,dur=3000){
+  const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+  setTimeout(()=>t.style.display="none",dur);
+}
+
+// ════════════════ LOGIN ════════════════
+function doLogin(){
+  const u=document.getElementById("loginUser").value.trim();
+  const p=document.getElementById("loginPass").value;
+  if(u==="admin"&&p==="1234"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("appLayout").style.display="flex";
+    init();
+  }else{
+    const e=document.getElementById("loginErr");
+    e.textContent="اسم المستخدم أو كلمة المرور غير صحيحة";
+    e.style.display="block";
+  }
+}
+document.getElementById("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
+document.getElementById("loginUser").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()});
+
+function doLogout(){
+  document.getElementById("appLayout").style.display="none";
+  document.getElementById("loginPage").style.display="flex";
+  document.getElementById("loginUser").value="";
+  document.getElementById("loginPass").value="";
+  document.getElementById("loginErr").style.display="none";
+}
+
+// ════════════════ NAVIGATION ════════════════
+function navigate(pg){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  document.getElementById("page-"+pg).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n=>{if(n.getAttribute("onclick")&&n.getAttribute("onclick").includes("'"+pg+"'"))n.classList.add("active")});
+  if(pg==="dashboard")renderDashboard();
+  if(pg==="contracts")renderContracts();
+  if(pg==="assetIndex")renderAssets();
+  if(pg==="investors")renderInvestors();
+  if(pg==="govs")renderGovs();
+  if(pg==="reports")renderReport();
+}
+
+// ════════════════ INIT ════════════════
+function init(){
+  if(!loadDB())seedData();
+  populateGovSelects();
+  renderDashboard();
+  updateExpBadge();
+  document.getElementById("dashDate").textContent="آخر تحديث: "+new Date().toLocaleDateString("ar-OM",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+}
+
+function updateExpBadge(){
+  const count=DB.contracts.filter(c=>isContractActive(c)&&daysUntil(c.end)>0&&daysUntil(c.end)<=90).length;
+  const b=document.getElementById("expBadge");
+  if(count>0){b.textContent=count;b.style.display="inline-block";}else{b.style.display="none";}
+}
+
+// ════════════════ POPULATE SELECTS ════════════════
+function populateGovSelects(){
+  const ids=["aGov","cFilterGov","aFilterGov","rptGov"];
+  ids.forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    const cur=el.value;
+    el.innerHTML='<option value="">'+( id.startsWith("c")||id.startsWith("r")||id.startsWith("a")&&id.includes("Filter")?"كل المحافظات":"اختر المحافظة")+'</option>';
+    DB.govs.forEach(g=>el.innerHTML+=`<option value="${g.id}">${g.name}</option>`);
+    el.value=cur;
+  });
+}
+
+function updateWilSelect(govSelId,wilSelId){
+  const govId=document.getElementById(govSelId).value;
+  const wilSel=document.getElementById(wilSelId);
+  wilSel.innerHTML='<option value="">اختر الولاية</option>';
+  const gov=getGov(govId);
+  if(gov)gov.wilayats.forEach(w=>wilSel.innerHTML+=`<option value="${w.id}">${w.name}</option>`);
+}
+
+// ════════════════ MODALS ════════════════
+function closeModal(id){document.getElementById(id).style.display="none";}
+window.addEventListener("click",e=>{if(e.target.classList.contains("modal-ov"))e.target.style.display="none"});
+
+// ════════════════ DASHBOARD ════════════════
+function renderDashboard(){
+  const total=DB.contracts.length;
+  const active=DB.contracts.filter(c=>isContractActive(c)).length;
+  const exp90=DB.contracts.filter(c=>isContractActive(c)&&daysUntil(c.end)>0&&daysUntil(c.end)<=90).length;
+  const totalVal=DB.contracts.filter(c=>isContractActive(c)).reduce((s,c)=>s+Number(c.value),0);
+  const totalAssets=DB.assetIndex.length;
+
+  const stats=[
+    {val:total,lbl:"إجمالي العقود",sub:`${active} نشط حالياً`,col:"#1ab0d6",ic:"📄"},
+    {val:fmtCur(totalVal),lbl:"قيمة العقود النشطة",sub:"بالريال العُماني",col:"#e8c547",ic:"💰"},
+    {val:active,lbl:"العقود النشطة",sub:`${DB.contracts.length-active} منتهية/ملغاة`,col:"#00d4a7",ic:"✅"},
+    {val:exp90,lbl:"تنتهي خلال 90 يوماً",sub:"تحتاج مراجعة",col:exp90>0?"#ff9f1c":"#4a7a96",ic:"⏰"},
+    {val:totalAssets,lbl:"الأصول المسجلة",sub:`${DB.investors.length} مستثمر`,col:"#a78bfa",ic:"🏗"},
+  ];
+
+  document.getElementById("dashStats").innerHTML=stats.map(s=>`
+    <div class="stat-c">
+      <div class="stat-glow" style="background:${s.col}"></div>
+      <div class="stat-ic" style="background:${s.col}22;color:${s.col};font-size:22px">${s.ic}</div>
+      <div class="stat-val" style="color:${s.col}">${s.val}</div>
+      <div class="stat-lbl">${s.lbl}</div>
+      <div class="stat-sub">${s.sub}</div>
+    </div>`).join("");
+
+  // Gov bars
+  const govStats=DB.govs.map(g=>{
+    const gc=DB.contracts.filter(c=>{const a=getAsset(c.assetId);return a&&a.govId===g.id;});
+    return{name:g.name,count:gc.length};
+  }).filter(g=>g.count>0);
+  const maxC=Math.max(...govStats.map(g=>g.count),1);
+  document.getElementById("govBars").innerHTML=govStats.length?govStats.map((g,i)=>`
+    <div class="bar-row">
+      <span class="bar-label">${g.name}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(g.count/maxC)*100}%;background:linear-gradient(90deg,${COLORS[i%COLORS.length]}55,${COLORS[i%COLORS.length]})"><span>${g.count}</span></div></div>
+    </div>`).join(""):`<div class="empty-st" style="padding:20px"><p>لا توجد بيانات</p></div>`;
+
+  // Status chart
+  const stMap={active:"نشط",renewed:"مجدد",extended:"ممتد",cancelled:"ملغي",terminated:"منتهي مبكراً",expired:"منتهي"};
+  const stCol={active:"#00d4a7",renewed:"#1ab0d6",extended:"#a78bfa",cancelled:"#e8c547",terminated:"#ff4d6d",expired:"#4a7a96"};
+  const stCounts={};
+  DB.contracts.forEach(c=>stCounts[c.status]=(stCounts[c.status]||0)+1);
+  document.getElementById("statusChart").innerHTML=Object.entries(stCounts).map(([k,v])=>`
+    <div class="bar-row">
+      <span class="bar-label" style="color:${stCol[k]||"#fff"}">${stMap[k]||k}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(v/total)*100}%;background:${stCol[k]||"#0e4d82"}"><span>${v}</span></div></div>
+    </div>`).join("")||`<div class="empty-st" style="padding:20px"><p>لا توجد بيانات</p></div>`;
+
+  // Upcoming table
+  const upcoming=DB.contracts.filter(c=>isContractActive(c)&&daysUntil(c.end)>0&&daysUntil(c.end)<=90)
+    .sort((a,b)=>daysUntil(a.end)-daysUntil(b.end));
+  document.getElementById("upcomingCount").textContent=upcoming.length;
+  document.getElementById("upcomingTbl").innerHTML=upcoming.length?upcoming.map((c,i)=>{
+    const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);
+    const g=a?getGov(a.govId):null;const wl=a?getWil(a.govId,a.wilId):null;
+    const d=daysUntil(c.end);const col=d<=30?"#ff4d6d":d<=60?"#ff9f1c":"#2ec4b6";
+    return`<tr class="clickable" onclick="openContractDetail('${c.id}')">
+      <td style="color:var(--t3);font-size:11px">${i+1}</td>
+      <td style="font-weight:600">${a?.name||"—"}</td>
+      <td style="font-size:12px;color:var(--t2)">${inv?.name||"—"}</td>
+      <td style="font-size:12px;color:var(--t2)">${g?.name||"—"} / ${wl?.name||"—"}</td>
+      <td style="font-family:var(--fe);color:var(--gd);font-weight:700;font-size:12px">${fmtCur(c.value)}</td>
+      <td style="font-size:12px">${fmtDate(c.end)}</td>
+      <td><span style="color:${col};font-weight:700;font-size:12px">${d} يوم</span>
+        <div class="days-bar"><div class="days-fill" style="width:${Math.min((d/90)*100,100)}%;background:${col}"></div></div>
+      </td>
+      <td><button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openContractDetail('${c.id}')">تفاصيل</button></td>
+    </tr>`;}).join(""):`<tr><td colspan="8"><div class="empty-st"><p>لا توجد عقود تنتهي خلال 90 يوماً</p></div></td></tr>`;
+}
+
+// ════════════════ CONTRACTS ════════════════
+function renderContracts(){
+  populateGovSelects();
+  const q=(document.getElementById("contractSearch")?.value||"").trim().toLowerCase();
+  const fg=document.getElementById("cFilterGov")?.value||"";
+  const fs=document.getElementById("cFilterStatus")?.value||"";
+
+  let list=DB.contracts.filter(c=>{
+    const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);
+    const matchQ=!q||(a?.name||"").toLowerCase().includes(q)||(inv?.name||"").toLowerCase().includes(q)||(c.no||"").toLowerCase().includes(q);
+    const matchG=!fg||a?.govId===fg;
+    const matchS=!fs||c.status===fs;
+    return matchQ&&matchG&&matchS;
+  });
+
+  document.getElementById("contractCount").textContent=`${list.length} عقد`;
+  document.getElementById("contractsTbl").innerHTML=list.length?list.map((c,i)=>{
+    const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);
+    const g=a?getGov(a.govId):null;const d=daysUntil(c.end);
+    return`<tr class="clickable" onclick="openContractDetail('${c.id}')">
+      <td style="color:var(--t3);font-size:11px">${i+1}</td>
+      <td><span style="font-family:var(--fe);font-size:11px;color:var(--lt)">${c.no||"—"}</span></td>
+      <td style="font-weight:600;max-width:160px">${a?.name||"—"}<br><span style="font-size:11px;color:var(--t3)">${a?.type||""} — ${a?.code||""}</span></td>
+      <td style="font-size:12px">${inv?.name||"—"}<br><span style="font-size:11px;color:var(--t3)">${inv?.company||inv?.idNum||""}</span></td>
+      <td style="font-size:12px;color:var(--t2)">${g?.name||"—"}</td>
+      <td style="font-family:var(--fe);color:var(--gd);font-weight:700;font-size:12px">${fmtCur(c.value)}</td>
+      <td style="font-size:12px">${fmtDate(c.start)}</td>
+      <td style="font-size:12px">${fmtDate(c.end)}</td>
+      <td>${getStatusBadge(c.status)}</td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openContractDetail('${c.id}')">📋 تفاصيل</button>
+        <button class="btn btn-danger btn-xs" onclick="event.stopPropagation();deleteContract('${c.id}')">🗑</button>
+      </div></td>
+    </tr>`;}).join(""):`<tr><td colspan="10"><div class="empty-st"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>لا توجد عقود</p></div></td></tr>`;
+}
+
+// Open contract modal
+function openContractModal(contractId){
+  editingContractId=contractId||null;
+  pickedAssetId=null;pickedInvestorId=null;
+  document.getElementById("contractModalTitle").textContent=contractId?"تعديل العقد":"عقد جديد";
+  // Reset tabs
+  switchTab("tab-asset",document.querySelector(".tabs .tab"));
+  document.getElementById("cStart").value="";document.getElementById("cEnd").value="";
+  document.getElementById("cValue").value="";document.getElementById("cNotes").value="";
+  // Load asset picker
+  loadAssetPicker();loadInvPicker();
+  document.getElementById("assetPickSelected").style.display="none";
+  document.getElementById("invPickSelected").style.display="none";
+  document.getElementById("contractModal").style.display="flex";
+}
+
+function switchTab(tabId,btn){
+  document.querySelectorAll("#contractModal .tab").forEach(t=>t.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  const tabs=["tab-asset","tab-investor","tab-details"];
+  tabs.forEach(t=>document.getElementById(t).style.display=t===tabId?"block":"none");
+}
+
+// ── Asset picker ──
+function loadAssetPicker(q=""){
+  const list=DB.assetIndex.filter(a=>!q||(a.name||"").toLowerCase().includes(q.toLowerCase())||(a.code||"").toLowerCase().includes(q.toLowerCase()));
+  document.getElementById("assetPickList").innerHTML=list.map(a=>{
+    const g=getGov(a.govId);const w=getWil(a.govId,a.wilId);
+    const sel=a.id===pickedAssetId;
+    return`<div class="asset-card${sel?" selected":""}" onclick="pickAsset('${a.id}')">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px">${a.name}</div>
+      <div style="font-size:11px;color:var(--t2)">${a.type} · ${g?.name||""} / ${w?.name||""}</div>
+      <div style="font-size:10px;color:var(--t3);margin-top:3px">${a.code||""}</div>
+    </div>`;}).join("")||`<div style="color:var(--t3);text-align:center;padding:20px;font-size:13px">لا توجد أصول مطابقة</div>`;
+}
+function filterAssetPicker(){loadAssetPicker(document.getElementById("assetPickSearch").value);}
+function pickAsset(id){
+  pickedAssetId=id;
+  const a=getAsset(id);const g=getGov(a?.govId);const w=getWil(a?.govId,a?.wilId);
+  document.getElementById("assetPickInfo").innerHTML=`<b>${a?.name}</b><br><span style="font-size:12px;color:var(--t2)">${a?.type} · ${g?.name||""} / ${w?.name||""} · ${a?.code||""}</span>`;
+  document.getElementById("assetPickSelected").style.display="block";
+  loadAssetPicker(document.getElementById("assetPickSearch").value);
+}
+
+// ── Investor picker ──
+function loadInvPicker(q=""){
+  const list=DB.investors.filter(i=>!q||(i.name||"").toLowerCase().includes(q.toLowerCase())||(i.idNum||"").toLowerCase().includes(q.toLowerCase())||(i.company||"").toLowerCase().includes(q.toLowerCase()));
+  document.getElementById("invPickList").innerHTML=list.map(inv=>{
+    const sel=inv.id===pickedInvestorId;const cc=investorContractCount(inv.id);
+    return`<div class="inv-card${sel?" selected":""}" onclick="pickInvestor('${inv.id}')">
+      <div class="inv-av">${inv.name[0]}</div>
+      <div class="inv-info">
+        <div class="in">${inv.name}</div>
+        <div class="is">${inv.company||inv.idNum||""} · ${cc} عقد سابق</div>
+      </div>
+      ${sel?'<span class="badge b-bl" style="margin-right:auto">✓</span>':''}
+    </div>`;}).join("")||`<div style="color:var(--t3);text-align:center;padding:20px;font-size:13px">لا يوجد مستثمرون مطابقون</div>`;
+}
+function filterInvPicker(){loadInvPicker(document.getElementById("invPickSearch").value);}
+function pickInvestor(id){
+  pickedInvestorId=id;
+  const inv=getInvestor(id);
+  document.getElementById("invPickInfo").innerHTML=`<b>${inv?.name}</b><br><span style="font-size:12px;color:var(--t2)">${inv?.company||""} · ${inv?.phone||""}</span>`;
+  document.getElementById("invPickSelected").style.display="block";
+  loadInvPicker(document.getElementById("invPickSearch").value);
+}
+
+function saveContract(){
+  if(!pickedAssetId){toast("⚠ يرجى اختيار أصل من فهرس الأصول");return;}
+  if(!pickedInvestorId){toast("⚠ يرجى اختيار مستثمر من السجل");return;}
+  const start=document.getElementById("cStart").value;
+  const end=document.getElementById("cEnd").value;
+  const value=document.getElementById("cValue").value;
+  if(!start||!end||!value){toast("⚠ يرجى ملء تفاصيل العقد (البداية والانتهاء والقيمة)");return;}
+  if(new Date(end)<=new Date(start)){toast("⚠ تاريخ الانتهاء يجب أن يكون بعد تاريخ البداية");return;}
+
+  const c={
+    id:uid(),no:genContractNo(),assetId:pickedAssetId,investorId:pickedInvestorId,
+    value:parseFloat(value),type:document.getElementById("cType").value,
+    start,end,status:"active",notes:document.getElementById("cNotes").value,
+    history:[{type:"create",date:new Date().toISOString().split("T")[0],note:"تم إنشاء العقد"}]
+  };
+  DB.contracts.push(c);saveDB();
+  closeModal("contractModal");
+  renderContracts();updateExpBadge();
+  toast("✅ تم حفظ العقد بنجاح: "+c.no);
+}
+
+function deleteContract(id){
+  if(!confirm("هل أنت متأكد من حذف هذا العقد؟"))return;
+  DB.contracts=DB.contracts.filter(c=>c.id!==id);saveDB();
+  renderContracts();renderDashboard();updateExpBadge();toast("🗑 تم حذف العقد");
+}
+
+// ════════════════ CONTRACT DETAIL ════════════════
+function openContractDetail(id){
+  currentContractId=id;
+  const c=getContract(id);if(!c)return;
+  const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);
+  const g=a?getGov(a.govId):null;const wl=a?getWil(a.govId,a.wilId):null;
+  const d=daysUntil(c.end);
+
+  document.getElementById("cdContractNo").textContent=c.no||"";
+
+  // Status banner
+  const bannerMap={
+    active:{bg:"rgba(0,212,167,.12)",bc:"rgba(0,212,167,.3)",col:"#00d4a7",txt:"● العقد نشط"},
+    renewed:{bg:"rgba(26,176,214,.12)",bc:"rgba(26,176,214,.3)",col:"#1ab0d6",txt:"↻ تم تجديد هذا العقد"},
+    extended:{bg:"rgba(167,139,250,.12)",bc:"rgba(167,139,250,.3)",col:"#a78bfa",txt:"⤷ تم تمديد هذا العقد"},
+    cancelled:{bg:"rgba(255,159,28,.12)",bc:"rgba(255,159,28,.3)",col:"#ff9f1c",txt:"✕ تم إلغاء هذا العقد"},
+    terminated:{bg:"rgba(255,77,109,.12)",bc:"rgba(255,77,109,.3)",col:"#ff4d6d",txt:"⬛ انتهى هذا العقد مبكراً"},
+    expired:{bg:"rgba(74,122,150,.12)",bc:"rgba(74,122,150,.3)",col:"#7fb3cc",txt:"◻ انتهى العقد"}
+  };
+  const bm=bannerMap[c.status]||bannerMap.active;
+  document.getElementById("cdStatusBanner").style.cssText=`background:${bm.bg};border:1px solid ${bm.bc};color:${bm.col};padding:10px 16px;border-radius:10px;margin-bottom:18px;font-size:14px;font-weight:700;text-align:center`;
+  document.getElementById("cdStatusBanner").textContent=bm.txt+(isContractActive(c)&&d>0?` · المتبقي: ${d} يوم`:"");
+
+  // Info grid
+  document.getElementById("cdInfoGrid").innerHTML=[
+    {lbl:"الأصل",val:`<b>${a?.name||"—"}</b>`,hi:true},
+    {lbl:"نوع الأصل",val:a?.type||"—"},
+    {lbl:"رمز الأصل",val:`<span style="font-family:var(--fe);color:var(--lt)">${a?.code||"—"}</span>`},
+    {lbl:"المستثمر",val:`<b>${inv?.name||"—"}</b>`,hi:true},
+    {lbl:"الشركة/المنشأة",val:inv?.company||"فردي"},
+    {lbl:"رقم الهوية",val:inv?.idNum||"—"},
+    {lbl:"المحافظة",val:g?.name||"—"},
+    {lbl:"الولاية",val:wl?.name||"—"},
+    {lbl:"نوع العقد",val:c.type||"—"},
+    {lbl:"القيمة السنوية",val:`<span style="font-family:var(--fe);color:var(--gd);font-weight:700">${fmtCur(c.value)}</span>`,hi:true},
+    {lbl:"تاريخ البداية",val:fmtDate(c.start)},
+    {lbl:"تاريخ الانتهاء",val:fmtDate(c.end)},
+  ].map(x=>`<div class="info-cell${x.hi?" highlight":""}"><div class="ic-label">${x.lbl}</div><div class="ic-value">${x.val}</div></div>`).join("");
+
+  // Action cards
+  const canAct=isContractActive(c);
+  document.getElementById("cdActions").innerHTML=`
+    <div class="action-card ac-renew${canAct?"":" disabled"}" onclick="${canAct?"openAction('renew')":""}">
+      <div class="ac-icon">↻</div>
+      <div class="ac-title">تجديد العقد</div>
+      <div class="ac-desc">إنشاء عقد جديد لنفس الأصل والمستثمر</div>
+    </div>
+    <div class="action-card ac-extend${canAct?"":" disabled"}" onclick="${canAct?"openAction('extend')":""}">
+      <div class="ac-icon">⤷</div>
+      <div class="ac-title">تمديد العقد</div>
+      <div class="ac-desc">تمديد فترة العقد الحالية</div>
+    </div>
+    <div class="action-card ac-cancel${canAct?"":" disabled"}" onclick="${canAct?"openAction('cancel')":""}">
+      <div class="ac-icon">✕</div>
+      <div class="ac-title">إلغاء العقد</div>
+      <div class="ac-desc">إلغاء العقد قبل انتهاء المدة</div>
+    </div>
+    <div class="action-card ac-terminate${canAct?"":" disabled"}" onclick="${canAct?"openAction('terminate')":""}">
+      <div class="ac-icon">⬛</div>
+      <div class="ac-title">إنهاء مبكر</div>
+      <div class="ac-desc">إنهاء العقد قبل تاريخ انتهائه</div>
+    </div>`;
+
+  // History
+  const histIcons={create:{ic:"🆕",col:"#00d4a7",bc:"rgba(0,212,167,.3)"},extend:{ic:"⤷",col:"#a78bfa",bc:"rgba(167,139,250,.3)"},renew:{ic:"↻",col:"#1ab0d6",bc:"rgba(26,176,214,.3)"},cancel:{ic:"✕",col:"#ff9f1c",bc:"rgba(255,159,28,.3)"},terminate:{ic:"⬛",col:"#ff4d6d",bc:"rgba(255,77,109,.3)"},expire:{ic:"◻",col:"#7fb3cc",bc:"rgba(127,179,204,.3)"}};
+  const histLbls={create:"إنشاء العقد",extend:"تمديد",renew:"تجديد",cancel:"إلغاء",terminate:"إنهاء مبكر",expire:"انتهاء تلقائي"};
+  const hist=[...(c.history||[])].reverse();
+  document.getElementById("cdHistory").innerHTML=hist.length?hist.map(h=>{
+    const hd=histIcons[h.type]||{ic:"•",col:"#7fb3cc",bc:"rgba(127,179,204,.2)"};
+    return`<div class="history-line">
+      <div class="hist-dot" style="background:${hd.col}22;border-color:${hd.bc};color:${hd.col}">${hd.ic}</div>
+      <div class="hist-body">
+        <div class="hist-type" style="color:${hd.col}">${histLbls[h.type]||h.type}</div>
+        <div class="hist-date">${fmtDate(h.date)}</div>
+        ${h.note?`<div class="hist-note">${h.note}</div>`:""}
+        ${h.newEnd?`<div class="hist-note">تاريخ الانتهاء الجديد: <b>${fmtDate(h.newEnd)}</b></div>`:""}
+      </div>
+    </div>`;}).join(""):`<div class="empty-st" style="padding:20px"><p>لا يوجد سجل أحداث</p></div>`;
+
+  document.getElementById("contractDetailModal").style.display="flex";
+}
+
+// ════════════════ CONTRACT ACTIONS ════════════════
+let currentAction=null;
+function openAction(type){
+  currentAction=type;
+  const c=getContract(currentContractId);
+  const conf={
+    renew:{title:"↻ تجديد العقد",cls:"btn-ok",lbl:"تجديد",body:`
+      <p style="font-size:13px;color:var(--t2);margin-bottom:16px">سيتم إنشاء عقد جديد لنفس الأصل والمستثمر ابتداءً من تاريخ انتهاء العقد الحالي.</p>
+      <div class="form-group" style="margin-bottom:14px"><label>تاريخ البداية الجديد</label><input type="date" id="acDate1" value="${c.end}"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>تاريخ الانتهاء الجديد</label><input type="date" id="acDate2"></div>
+      <div class="form-group" style="margin-bottom:14px"><label>القيمة الجديدة (ر.ع)</label><input type="number" id="acValue" value="${c.value}" step="0.001"></div>
+      <div class="form-group"><label>ملاحظات</label><textarea id="acNote" placeholder="سبب التجديد..."></textarea></div>`},
+    extend:{title:"⤷ تمديد العقد",cls:"btn-ocean",lbl:"تمديد",body:`
+      <p style="font-size:13px;color:var(--t2);margin-bottom:16px">سيتم تمديد تاريخ انتهاء العقد الحالي.</p>
+      <div style="background:rgba(14,77,130,.2);border-radius:10px;padding:12px;margin-bottom:16px;font-size:13px">
+        تاريخ الانتهاء الحالي: <b style="color:var(--lt)">${fmtDate(c.end)}</b>
+      </div>
+      <div class="form-group" style="margin-bottom:14px"><label>تاريخ الانتهاء الجديد <span class="req">*</span></label><input type="date" id="acDate2" min="${c.end}"></div>
+      <div class="form-group"><label>سبب التمديد</label><textarea id="acNote" placeholder="سبب التمديد..."></textarea></div>`},
+    cancel:{title:"✕ إلغاء العقد",cls:"btn-warn",lbl:"تأكيد الإلغاء",body:`
+      <div style="background:rgba(255,159,28,.1);border:1px solid rgba(255,159,28,.3);border-radius:10px;padding:14px;margin-bottom:16px">
+        <p style="color:var(--wn);font-weight:700;margin-bottom:6px">⚠ تحذير</p>
+        <p style="font-size:13px;color:var(--t2)">سيتم إلغاء العقد رقم <b>${c.no}</b>. هذا الإجراء سيغير حالة العقد إلى "ملغي".</p>
+      </div>
+      <div class="form-group" style="margin-bottom:14px"><label>تاريخ الإلغاء</label><input type="date" id="acDate1" value="${new Date().toISOString().split("T")[0]}"></div>
+      <div class="form-group"><label>سبب الإلغاء <span class="req">*</span></label><textarea id="acNote" placeholder="سبب إلغاء العقد..."></textarea></div>`},
+    terminate:{title:"⬛ إنهاء مبكر للعقد",cls:"btn-danger",lbl:"تأكيد الإنهاء",body:`
+      <div style="background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);border-radius:10px;padding:14px;margin-bottom:16px">
+        <p style="color:var(--dg);font-weight:700;margin-bottom:6px">⚠ تنبيه</p>
+        <p style="font-size:13px;color:var(--t2)">سيتم إنهاء العقد رقم <b>${c.no}</b> قبل تاريخ انتهائه الرسمي.</p>
+      </div>
+      <div class="form-group" style="margin-bottom:14px"><label>تاريخ الإنهاء</label><input type="date" id="acDate1" value="${new Date().toISOString().split("T")[0]}"></div>
+      <div class="form-group"><label>سبب الإنهاء المبكر <span class="req">*</span></label><textarea id="acNote" placeholder="سبب الإنهاء المبكر..."></textarea></div>`}
+  };
+  const cf=conf[type];
+  document.getElementById("actionModalTitle").innerHTML=cf.title;
+  document.getElementById("actionModalBody").innerHTML=cf.body;
+  const btn=document.getElementById("actionModalBtn");
+  btn.className="btn "+cf.cls;btn.textContent=cf.lbl;
+  document.getElementById("actionModal").style.display="flex";
+}
+
+function executeAction(){
+  const c=getContract(currentContractId);if(!c)return;
+  const today=new Date().toISOString().split("T")[0];
+  const note=document.getElementById("acNote")?.value||"";
+
+  if(currentAction==="renew"){
+    const s=document.getElementById("acDate1")?.value;
+    const e=document.getElementById("acDate2")?.value;
+    const v=document.getElementById("acValue")?.value;
+    if(!e){toast("⚠ يرجى تحديد تاريخ انتهاء العقد الجديد");return;}
+    // Mark old as renewed
+    c.status="renewed";
+    c.history.push({type:"renew",date:today,note:note||"تم تجديد العقد"});
+    // Create new contract
+    const nc={id:uid(),no:genContractNo(),assetId:c.assetId,investorId:c.investorId,
+      value:parseFloat(v)||c.value,type:c.type,start:s||c.end,end:e,status:"active",notes:"مجدد من "+c.no,
+      history:[{type:"create",date:today,note:"تم إنشاء العقد بتجديد العقد "+c.no}]};
+    DB.contracts.push(nc);saveDB();
+    closeModal("actionModal");closeModal("contractDetailModal");
+    renderContracts();renderDashboard();updateExpBadge();
+    toast("✅ تم تجديد العقد — رقم العقد الجديد: "+nc.no);
+
+  }else if(currentAction==="extend"){
+    const ne=document.getElementById("acDate2")?.value;
+    if(!ne){toast("⚠ يرجى تحديد تاريخ الانتهاء الجديد");return;}
+    if(new Date(ne)<=new Date(c.end)){toast("⚠ التاريخ الجديد يجب أن يكون بعد تاريخ الانتهاء الحالي");return;}
+    c.history.push({type:"extend",date:today,note:note||"تمديد العقد",newEnd:ne});
+    c.end=ne;c.status="extended";saveDB();
+    closeModal("actionModal");closeModal("contractDetailModal");
+    renderContracts();renderDashboard();updateExpBadge();
+    toast("✅ تم تمديد العقد حتى "+fmtDate(ne));
+
+  }else if(currentAction==="cancel"){
+    if(!note){toast("⚠ يرجى إدخال سبب الإلغاء");return;}
+    c.status="cancelled";
+    c.history.push({type:"cancel",date:document.getElementById("acDate1")?.value||today,note});
+    saveDB();closeModal("actionModal");closeModal("contractDetailModal");
+    renderContracts();renderDashboard();updateExpBadge();toast("✅ تم إلغاء العقد");
+
+  }else if(currentAction==="terminate"){
+    if(!note){toast("⚠ يرجى إدخال سبب الإنهاء المبكر");return;}
+    c.status="terminated";
+    c.history.push({type:"terminate",date:document.getElementById("acDate1")?.value||today,note});
+    saveDB();closeModal("actionModal");closeModal("contractDetailModal");
+    renderContracts();renderDashboard();updateExpBadge();toast("✅ تم إنهاء العقد مبكراً");
+  }
+}
+
+// ════════════════ ASSET INDEX ════════════════
+function renderAssets(){
+  populateGovSelects();
+  const q=(document.getElementById("assetSearch")?.value||"").toLowerCase();
+  const fg=document.getElementById("aFilterGov")?.value||"";
+  const ft=document.getElementById("aFilterType")?.value||"";
+  const list=DB.assetIndex.filter(a=>
+    (!q||(a.name||"").toLowerCase().includes(q)||(a.code||"").toLowerCase().includes(q)||(a.desc||"").toLowerCase().includes(q))&&
+    (!fg||a.govId===fg)&&(!ft||a.type===ft)
+  );
+  document.getElementById("assetCount").textContent=list.length+" أصل";
+  document.getElementById("assetsTbl").innerHTML=list.length?list.map((a,i)=>{
+    const g=getGov(a.govId);const w=getWil(a.govId,a.wilId);const cc=contractCount(a.id);
+    return`<tr>
+      <td style="color:var(--t3);font-size:11px">${i+1}</td>
+      <td><span style="font-family:var(--fe);font-size:11px;color:var(--lt)">${a.code||"—"}</span></td>
+      <td style="font-weight:600">${a.name}</td>
+      <td><span class="badge b-bl">${a.type}</span></td>
+      <td style="font-size:12px;color:var(--t2)">${g?.name||"—"}</td>
+      <td style="font-size:12px;color:var(--t2)">${w?.name||"—"}</td>
+      <td><span class="badge ${cc>0?"b-ok":"b-gr"}">${cc} عقد</span></td>
+      <td><div style="display:flex;gap:5px">
+        ${a.lat&&a.lng?`<button class="btn btn-ghost btn-xs" onclick="openMapModal('${a.id}')">📍</button>`:""}
+        <button class="btn btn-ghost btn-xs" onclick="openAssetModal(false,'${a.id}')">✏</button>
+        <button class="btn btn-danger btn-xs" onclick="deleteAsset('${a.id}')">🗑</button>
+      </div></td>
+    </tr>`;}).join(""):`<tr><td colspan="8"><div class="empty-st"><p>لا توجد أصول مسجلة</p></div></td></tr>`;
+}
+
+function openAssetModal(fromContract,editId){
+  assetModalFromContract=fromContract||false;editingAssetId=editId||null;
+  const a=editId?getAsset(editId):null;
+  document.getElementById("assetModalTitle").textContent=editId?"تعديل الأصل":"إضافة أصل جديد";
+  document.getElementById("aName").value=a?.name||"";
+  document.getElementById("aType").value=a?.type||"مبنى";
+  document.getElementById("aDesc").value=a?.desc||"";
+  document.getElementById("aLat").value=a?.lat||"";
+  document.getElementById("aLng").value=a?.lng||"";
+  document.getElementById("mapPrevDiv").innerHTML=`<div class="map-ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>أدخل الإحداثيات لعرض الموقع</div>`;
+  populateGovSelects();
+  if(a?.govId){document.getElementById("aGov").value=a.govId;updateWilSelect("aGov","aWil");document.getElementById("aWil").value=a.wilId||"";}
+  else{document.getElementById("aGov").value="";document.getElementById("aWil").innerHTML='<option value="">اختر الولاية</option>';}
+  document.getElementById("assetModal").style.display="flex";
+}
+
+function previewMap(){
+  const lat=document.getElementById("aLat").value;const lng=document.getElementById("aLng").value;
+  if(!lat||!lng){toast("⚠ يرجى إدخال الإحداثيات أولاً");return;}
+  document.getElementById("mapPrevDiv").innerHTML=`<iframe src="https://www.google.com/maps?q=${lat},${lng}&output=embed&z=14" style="width:100%;height:100%;border:none"></iframe>`;
+}
+
+function saveAsset(){
+  const name=document.getElementById("aName").value.trim();
+  const govId=document.getElementById("aGov").value;const wilId=document.getElementById("aWil").value;
+  if(!name||!govId||!wilId){toast("⚠ يرجى ملء الاسم والمحافظة والولاية");return;}
+  const a={
+    id:editingAssetId||uid(),
+    code:editingAssetId?getAsset(editingAssetId)?.code:genAssetCode(govId,document.getElementById("aType").value),
+    name,type:document.getElementById("aType").value,govId,wilId,
+    lat:parseFloat(document.getElementById("aLat").value)||null,
+    lng:parseFloat(document.getElementById("aLng").value)||null,
+    desc:document.getElementById("aDesc").value
+  };
+  if(editingAssetId){DB.assetIndex=DB.assetIndex.map(x=>x.id===editingAssetId?a:x);}
+  else DB.assetIndex.push(a);
+  saveDB();closeModal("assetModal");
+  if(assetModalFromContract){loadAssetPicker();toast("✅ تم إضافة الأصل للفهرس");}
+  else{renderAssets();toast("✅ تم حفظ الأصل");}
+}
+
+function genAssetCode(govId,type){
+  const g=getGov(govId);const prefix=(g?.name.substring(0,3)||"AST").toUpperCase();
+  const t={مبنى:"B",أرض:"L",مستودع:"W",رصيف:"P",ساحة:"S",مكتب:"O",أخرى:"X"}[type]||"X";
+  const n=(DB.assetIndex.filter(a=>a.govId===govId).length+1).toString().padStart(3,"0");
+  return`${prefix}-${t}${n}`;
+}
+
+function deleteAsset(id){
+  if(contractCount(id)>0){alert("لا يمكن حذف الأصل لوجود عقود مرتبطة به");return;}
+  if(!confirm("حذف هذا الأصل من الفهرس؟"))return;
+  DB.assetIndex=DB.assetIndex.filter(a=>a.id!==id);saveDB();renderAssets();toast("🗑 تم حذف الأصل");
+}
+
+function openMapModal(assetId){
+  const a=getAsset(assetId);if(!a)return;
+  const g=getGov(a.govId);const w=getWil(a.govId,a.wilId);
+  document.getElementById("mapModalInfo").innerHTML=`
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">
+      ${[["الأصل",a.name],["النوع",a.type],["الموقع",(g?.name||"")+" / "+(w?.name||"")]].map(([l,v])=>`
+        <div style="background:rgba(14,77,130,.2);padding:10px;border-radius:10px">
+          <div style="font-size:11px;color:var(--t3)">${l}</div>
+          <div style="font-size:13px;font-weight:600">${v}</div>
+        </div>`).join("")}
+    </div>`;
+  document.getElementById("mapModalPrev").innerHTML=a.lat&&a.lng?`<iframe src="https://www.google.com/maps?q=${a.lat},${a.lng}&output=embed&z=15" style="width:100%;height:100%;border:none"></iframe>`:
+    `<div class="map-ph"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><p>لم يتم تسجيل موقع لهذا الأصل</p></div>`;
+  document.getElementById("mapModalLink").innerHTML=a.lat&&a.lng?`<a href="https://www.google.com/maps?q=${a.lat},${a.lng}" target="_blank" class="btn btn-ocean btn-sm">📍 فتح في خرائط قوقل</a>`:"";
+  document.getElementById("mapModal").style.display="flex";
+}
+
+// ════════════════ INVESTORS ════════════════
+function renderInvestors(){
+  const q=(document.getElementById("invSearch")?.value||"").toLowerCase();
+  const list=DB.investors.filter(i=>
+    !q||(i.name||"").toLowerCase().includes(q)||(i.idNum||"").toLowerCase().includes(q)||(i.company||"").toLowerCase().includes(q)
+  );
+  document.getElementById("invTbl").innerHTML=list.length?list.map((inv,i)=>{
+    const cc=investorContractCount(inv.id);
+    return`<tr>
+      <td style="color:var(--t3);font-size:11px">${i+1}</td>
+      <td><span style="font-family:var(--fe);font-size:11px;color:var(--lt)">${inv.code||"—"}</span></td>
+      <td style="font-weight:600">${inv.name}</td>
+      <td style="font-size:12px;color:var(--t2)">${inv.idNum||"—"}</td>
+      <td style="font-size:12px;color:var(--t2)">${inv.company||"فردي"}</td>
+      <td style="font-size:12px">${inv.phone||"—"}</td>
+      <td style="font-size:12px;color:var(--t2)">${inv.email||"—"}</td>
+      <td><span class="badge ${cc>0?"b-ok":"b-gr"}">${cc} عقد</span></td>
+      <td><div style="display:flex;gap:5px">
+        <button class="btn btn-ghost btn-xs" onclick="openInvestorModal(false,'${inv.id}')">✏</button>
+        <button class="btn btn-danger btn-xs" onclick="deleteInvestor('${inv.id}')">🗑</button>
+      </div></td>
+    </tr>`;}).join(""):`<tr><td colspan="9"><div class="empty-st"><p>لا يوجد مستثمرون مسجلون</p></div></td></tr>`;
+}
+
+function openInvestorModal(fromContract,editId){
+  investorModalFromContract=fromContract||false;editingInvestorId=editId||null;
+  const inv=editId?getInvestor(editId):null;
+  document.getElementById("invModalTitle").textContent=editId?"تعديل بيانات المستثمر":"إضافة مستثمر جديد";
+  document.getElementById("iName").value=inv?.name||"";document.getElementById("iIdNum").value=inv?.idNum||"";
+  document.getElementById("iPhone").value=inv?.phone||"";document.getElementById("iEmail").value=inv?.email||"";
+  document.getElementById("iCompany").value=inv?.company||"";document.getElementById("iNotes").value=inv?.notes||"";
+  document.getElementById("investorModal").style.display="flex";
+}
+
+function saveInvestor(){
+  const name=document.getElementById("iName").value.trim();const idNum=document.getElementById("iIdNum").value.trim();
+  if(!name||!idNum){toast("⚠ يرجى إدخال الاسم ورقم الهوية");return;}
+  const inv={
+    id:editingInvestorId||uid(),
+    code:editingInvestorId?getInvestor(editingInvestorId)?.code:"INV-"+String(DB.investors.length+1).padStart(3,"0"),
+    name,idNum,phone:document.getElementById("iPhone").value,
+    email:document.getElementById("iEmail").value,company:document.getElementById("iCompany").value,
+    notes:document.getElementById("iNotes").value
+  };
+  if(editingInvestorId)DB.investors=DB.investors.map(x=>x.id===editingInvestorId?inv:x);
+  else DB.investors.push(inv);
+  saveDB();closeModal("investorModal");
+  if(investorModalFromContract){loadInvPicker();toast("✅ تم إضافة المستثمر للسجل");}
+  else{renderInvestors();toast("✅ تم حفظ بيانات المستثمر");}
+}
+
+function deleteInvestor(id){
+  if(investorContractCount(id)>0){alert("لا يمكن حذف المستثمر لوجود عقود مرتبطة به");return;}
+  if(!confirm("حذف هذا المستثمر من السجل؟"))return;
+  DB.investors=DB.investors.filter(i=>i.id!==id);saveDB();renderInvestors();toast("🗑 تم حذف المستثمر");
+}
+
+// ════════════════ GOVS ════════════════
+function renderGovs(){
+  const el=document.getElementById("govTree");
+  el.innerHTML=DB.govs.map(g=>{
+    const gc=DB.contracts.filter(c=>{const a=getAsset(c.assetId);return a&&a.govId===g.id;});
+    return`<div class="gov-tree-item">
+      <div class="gov-hdr" onclick="toggleGov('gt${g.id}')">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:18px">🏛</span>
+          <span style="font-weight:700;font-size:14px">${g.name}</span>
+          <span class="badge b-bl">${g.wilayats.length} ولاية</span>
+          <span class="badge b-ok">${gc.length} عقد</span>
+        </div>
+        <div style="display:flex;gap:7px">
+          <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();openAddWilModal('${g.id}')">+ ولاية</button>
+          <button class="btn btn-danger btn-xs" onclick="event.stopPropagation();deleteGov('${g.id}')">🗑</button>
+        </div>
+      </div>
+      <div id="gt${g.id}" style="display:none" class="gov-body">
+        ${g.wilayats.length?g.wilayats.map(w=>{
+          const wc=DB.contracts.filter(c=>{const a=getAsset(c.assetId);return a&&a.wilId===w.id;});
+          return`<div class="wil-row">
+            <span><span style="color:var(--tl);margin-left:6px">◦</span>${w.name}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="badge b-bl" style="font-size:11px">${wc.length} عقد</span>
+              <button class="btn btn-danger btn-xs" onclick="deleteWil('${g.id}','${w.id}')">🗑</button>
+            </div>
+          </div>`;}).join(""):`<div style="color:var(--t3);font-size:13px;padding:10px 13px">لا توجد ولايات</div>`}
+      </div>
+    </div>`;}).join("")||`<div class="empty-st"><p>لا توجد محافظات مضافة</p></div>`;
+}
+
+function toggleGov(id){const el=document.getElementById(id);el.style.display=el.style.display==="none"?"block":"none";}
+
+let govModalMode="gov";let govModalParentId=null;
+function openAddGovModal(){govModalMode="gov";govModalParentId=null;document.getElementById("govModalTitle").textContent="إضافة محافظة";document.getElementById("govModalLabel").innerHTML='اسم المحافظة <span class="req">*</span>';document.getElementById("govModalInput").value="";document.getElementById("govModalInput").placeholder="اسم المحافظة...";document.getElementById("govModalBtn").onclick=saveGovItem;document.getElementById("govModal").style.display="flex";document.getElementById("govModalInput").focus();}
+function openAddWilModal(govId){govModalMode="wil";govModalParentId=govId;document.getElementById("govModalTitle").textContent="إضافة ولاية — "+getGov(govId)?.name;document.getElementById("govModalLabel").innerHTML='اسم الولاية <span class="req">*</span>';document.getElementById("govModalInput").value="";document.getElementById("govModalInput").placeholder="اسم الولاية...";document.getElementById("govModalBtn").onclick=saveGovItem;document.getElementById("govModal").style.display="flex";document.getElementById("govModalInput").focus();}
+function saveGovItem(){
+  const name=document.getElementById("govModalInput").value.trim();if(!name){toast("⚠ يرجى إدخال الاسم");return;}
+  if(govModalMode==="gov"){DB.govs.push({id:"g"+Date.now(),name,wilayats:[]});}
+  else{const g=getGov(govModalParentId);if(g)g.wilayats.push({id:"w"+Date.now(),name});}
+  saveDB();closeModal("govModal");renderGovs();populateGovSelects();toast("✅ تمت الإضافة");
+}
+function deleteGov(id){
+  const hasA=DB.assetIndex.some(a=>a.govId===id);if(hasA){alert("لا يمكن حذف المحافظة لوجود أصول مرتبطة بها");return;}
+  if(!confirm("حذف هذه المحافظة؟"))return;
+  DB.govs=DB.govs.filter(g=>g.id!==id);saveDB();renderGovs();populateGovSelects();toast("🗑 تم الحذف");
+}
+function deleteWil(gid,wid){
+  const hasA=DB.assetIndex.some(a=>a.wilId===wid);if(hasA){alert("لا يمكن حذف الولاية لوجود أصول مرتبطة بها");return;}
+  if(!confirm("حذف هذه الولاية؟"))return;
+  const g=getGov(gid);if(g)g.wilayats=g.wilayats.filter(w=>w.id!==wid);saveDB();renderGovs();toast("🗑 تم الحذف");
+}
+document.getElementById("govModalInput").addEventListener("keydown",e=>{if(e.key==="Enter")saveGovItem();});
+
+// ════════════════ REPORTS ════════════════
+function clearRptFilters(){["rptSearch","rptGov","rptType","rptStatus"].forEach(id=>{const el=document.getElementById(id);if(el)el.value=""});renderReport();}
+function renderReport(){
+  populateGovSelects();
+  const q=(document.getElementById("rptSearch")?.value||"").toLowerCase();
+  const fg=document.getElementById("rptGov")?.value||"";
+  const ft=document.getElementById("rptType")?.value||"";
+  const fs=document.getElementById("rptStatus")?.value||"";
+
+  let list=DB.contracts.filter(c=>{
+    const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);
+    return(!q||(a?.name||"").toLowerCase().includes(q)||(inv?.name||"").toLowerCase().includes(q)||(c.no||"").includes(q))&&
+      (!fg||a?.govId===fg)&&(!ft||a?.type===ft)&&(!fs||c.status===fs);
+  });
+
+  const totV=list.reduce((s,c)=>s+Number(c.value),0);
+  const actV=list.filter(c=>isContractActive(c)).reduce((s,c)=>s+Number(c.value),0);
+  const exp90=list.filter(c=>isContractActive(c)&&daysUntil(c.end)>0&&daysUntil(c.end)<=90).length;
+  const actN=list.filter(c=>isContractActive(c)).length;
+
+  document.getElementById("rptKpi").innerHTML=[
+    {v:list.length,l:"إجمالي العقود",col:"#1ab0d6"},
+    {v:actN,l:"العقود النشطة",col:"#00d4a7"},
+    {v:fmtCur(actV),l:"قيمة العقود النشطة",col:"#e8c547"},
+    {v:exp90,l:"تنتهي خلال 90 يوماً",col:"#ff9f1c"},
+  ].map(x=>`<div class="rpt-k"><div class="rv" style="color:${x.col};font-size:${x.v.toString().length>10?"16":"24"}px">${x.v}</div><div class="rl">${x.l}</div></div>`).join("");
+
+  document.getElementById("rptTbl").innerHTML=list.length?list.map((c,i)=>{
+    const a=getAsset(c.assetId);const inv=getInvestor(c.investorId);const g=a?getGov(a.govId):null;
+    const d=daysUntil(c.end);
+    return`<tr>
+      <td style="font-size:11px;color:var(--t3)">${i+1}</td>
+      <td><span style="font-family:var(--fe);font-size:11px;color:var(--lt)">${c.no||"—"}</span></td>
+      <td style="font-weight:600;font-size:13px">${a?.name||"—"}</td>
+      <td><span class="badge b-bl">${a?.type||"—"}</span></td>
+      <td style="font-size:12px;color:var(--t2)">${inv?.name||"—"}</td>
+      <td style="font-size:12px">${g?.name||"—"}</td>
+      <td style="font-family:var(--fe);color:var(--gd);font-size:12px;font-weight:700">${fmtCur(c.value)}</td>
+      <td style="font-size:12px">${fmtDate(c.start)}</td>
+      <td style="font-size:12px">${fmtDate(c.end)}</td>
+      <td>${getDaysBadge(d,c.status)}</td>
+      <td>${getStatusBadge(c.status)}</td>
+    </tr>`;}).join(""):`<tr><td colspan="11"><div class="empty-st"><p>لا توجد نتائج مطابقة</p></div></td></tr>`;
+}
+
+// Auto-expire contracts
+function autoExpire(){
+  DB.contracts.forEach(c=>{
+    if(isContractActive(c)&&daysUntil(c.end)<=0){
+      c.status="expired";
+      c.history.push({type:"expire",date:new Date().toISOString().split("T")[0],note:"انتهى العقد تلقائياً"});
+    }
+  });saveDB();
+}
+autoExpire();
+</script>
+</body>
+</html>
